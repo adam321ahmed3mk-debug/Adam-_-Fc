@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07130f"><title>ADAM FC | آدم إف سي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="logo">ADAM <span>FC</span></div><small>آدم إف سي • العب مع أصحابك</small></header>
+<main>
+<section id="home" class="panel">
+ <img class="cover" src="cover.jpg" alt="غلاف آدم إف سي">
+ <h1>أهلاً بك في <em>ADAM FC</em></h1><p>كوّن فريقك، أنشئ غرفة، وابدأ المباراة.</p>
+ <label>اسم اللاعب<input id="playerName" maxlength="18" value="Adam"></label>
+ <div class="modes"><button class="mode" data-mode="2v2">2 ضد 2</button><button class="mode selected" data-mode="5v5">5 ضد 5</button><button class="mode" data-mode="11v11">11 ضد 11</button></div>
+ <div class="two"><label>فريقك<select id="teamA"><option>ريال مدريد</option><option>برشلونة</option><option>ليفربول</option><option>مانشستر سيتي</option><option>الأهلي</option><option>الزمالك</option><option>منتخب مصر</option></select></label><label>المنافس<select id="teamB"><option>برشلونة</option><option>ريال مدريد</option><option>ليفربول</option><option>مانشستر سيتي</option><option>الأهلي</option><option>الزمالك</option><option>منتخب مصر</option></select></label></div>
+ <div class="two"><button id="create">إنشاء غرفة أونلاين</button><div class="join"><input id="roomCode" placeholder="كود الغرفة"><button id="join">انضمام</button></div></div>
+ <p class="hint">اللعب عبر الإنترنت يحتاج تشغيل الخادم ورفع المشروع إلى استضافة تدعم Node.js وWebSocket.</p>
+</section>
+<section id="lobby" class="panel hidden">
+ <h2>غرفة المباراة</h2><div class="roomcode">كود الغرفة: <b id="code"></b><button id="copy">نسخ</button></div>
+ <p id="roomInfo"></p><div id="roster"></div>
+ <button id="start" class="hidden">ابدأ المباراة</button><button id="leave" class="alt">العودة</button>
+</section>
+<section id="match" class="panel hidden">
+ <div class="score"><b id="scoreA">0</b><span id="labelA">الفريق الأول</span><strong>:</strong><b id="scoreB">0</b><span id="labelB">الفريق الثاني</span><time id="clock">03:00</time></div>
+ <canvas id="field" width="900" height="560"></canvas>
+ <div class="controls"><div id="joystick"><div id="nub"></div></div><div class="actions"><button id="pass">تمرير</button><button id="shoot">تسديد</button></div></div>
+ <p id="matchStatus">المباراة بدأت!</p><button id="exitMatch" class="alt">مغادرة المباراة</button>
+</section>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="client.js"></script>
+</body></html>
